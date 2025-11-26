@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>פתיחת טיוטות ב-Outlook — טופס</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="container" role="main">
+    <h1>פתיחת טיוטות ב-Outlook</h1>
+
+    <form id="draftForm" novalidate>
+        <label for="subject">נושא</label>
+        <input id="subject" name="subject" type="text" required autocomplete="off" />
+
+        <label for="recipients">נמענים (מופרדים בפסיק)</label>
+        <input id="recipients" name="recipients" type="text" required
+               placeholder="name@example.com, other@example.co.il" autocomplete="off" />
+
+        <div id="recipientsError" class="error" aria-live="polite"></div>
+
+        <label for="body">תוכן ההודעה</label>
+        <textarea id="body" name="body" rows="6" required></textarea>
+
+        <label for="attachment">קובץ מצורף (אופציונלי)</label>
+        <input id="attachment" name="attachment" type="file" />
+
+        <button id="sendBtn" type="submit">פתח טיוטה</button>
+        <div id="status" aria-live="polite"></div>
+    </form>
+
+    <p class="hint">שים לב: הטופס שולח את הנתונים לשרת מקומי (http://localhost:5000/create-draft)</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
